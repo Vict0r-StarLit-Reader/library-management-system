@@ -1,0 +1,15 @@
+ALTER TABLE "User"
+ADD COLUMN "password" TEXT NOT NULL DEFAULT '';
+
+ALTER TABLE "Book"
+ADD COLUMN "isbn" TEXT,
+ADD COLUMN "totalCopies" INTEGER NOT NULL DEFAULT 1;
+
+UPDATE "Book"
+SET "isbn" = 'LEGACY-' || "id"
+WHERE "isbn" IS NULL;
+
+ALTER TABLE "Book"
+ALTER COLUMN "isbn" SET NOT NULL;
+
+CREATE UNIQUE INDEX "Book_isbn_key" ON "Book"("isbn");

@@ -21,19 +21,22 @@ model User {
   id            Int      @id @default(autoincrement())
   email         String   @unique
   name          String?
+  password      String
   role          Role     @default(PATRON)
   createdAt     DateTime @default(now())
   borrowedBooks Book[]   @relation("BorrowedBooks")
 }
 
 model Book {
-  id      Int    @id @default(autoincrement())
-  title   String
-  author  String
-  genreId Int
-  genre   Genre  @relation(fields: [genreId], references: [id])
-  userId  Int?
-  borrower User? @relation("BorrowedBooks", fields: [userId], references: [id])
+  id          Int    @id @default(autoincrement())
+  title       String
+  author      String
+  isbn        String @unique
+  totalCopies Int    @default(1)
+  genreId     Int
+  genre       Genre  @relation(fields: [genreId], references: [id])
+  userId      Int?
+  borrower    User? @relation("BorrowedBooks", fields: [userId], references: [id])
 }
 
 model Genre {
