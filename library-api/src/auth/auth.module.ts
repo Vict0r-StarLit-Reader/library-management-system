@@ -4,7 +4,7 @@ import { PassportModule } from '@nestjs/passport';
 import { PrismaModule } from '../prisma/prisma.module.js';
 import { AuthController } from './auth.controller.js';
 import { AuthService } from './auth.service.js';
-import { JwtStrategy } from './dto/jwt.strategy.js';
+import { JwtStrategy } from './jwt.strategy.js';
 
 @Module({
   imports: [

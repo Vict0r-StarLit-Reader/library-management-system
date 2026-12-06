@@ -11,9 +11,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { Role } from '../../generated/prisma/client.js';
-import { JwtAuthGuard } from '../auth/dto/jwt-auth.guard.js';
-import { Roles } from '../auth/dto/roles.decorator.js';
-import { RolesGuard } from '../auth/dto/roles.guard.js';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { Roles } from '../auth/roles.decorator.js';
+import { RolesGuard } from '../auth/roles.guard.js';
 import { BooksService } from './books.service.js';
 import { CreateBookDto } from './dto/create-book.dto.js';
 import { UpdateBookDto } from './dto/update-book.dto.js';
