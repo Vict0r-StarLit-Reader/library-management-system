@@ -69,3 +69,30 @@ library-management-system/
 │       └── pages/            # HomePage, BookDetail, LoginPage, RegisterPage, SpaceBookingPage, ReadingListPage, AdminDashboardPage
 ├── docs/                     # Screenshots & Postman collection
 └── README.md
+```
+## 🚀 Local Setup Instructions
+
+### Prerequisites
+* **Node.js:** v18 or higher installed locally.
+* **Package Manager:** `npm` (bundled with Node.js).
+* **Database:** A PostgreSQL instance URL (local PostgreSQL or cloud-hosted via Neon).
+
+### Repository & Backend Setup
+* **Clone Repository:** Run `git clone https://github.com/Vict0r-StarLit-Reader/library-management-system.git` and navigate into `library-management-system/`.
+* **Install Backend Dependencies:** Navigate to `library-api/` (`cd library-api`) and run `npm install`.
+* **Environment Variables:** Create `library-api/.env` (matching `.env.example`) with `DATABASE_URL` pointing to PostgreSQL and `JWT_SECRET` set to your signing key.
+* **Database Migrations & Seeding:** Run `npx prisma migrate dev` to apply schema migrations and `npx prisma db seed` to populate initial genres, books, and spaces.
+* **Start API Server:** Run `npm run start:dev` to launch the NestJS server at `http://localhost:3000`.
+
+### Frontend Setup
+* **Install Frontend Dependencies:** Open a second terminal, navigate to `client/` (`cd client`), and run `npm install`.
+* **Environment Variables:** Create `client/.env` (matching `.env.example`) and set `VITE_API_URL=http://localhost:3000`.
+* **Start Client Server:** Run `npm run dev` to launch the Vite development server at `http://localhost:5173`.
+
+---
+
+## 🧪 Running Tests
+
+### Unit & End-to-End Suites
+* **Unit Tests:** Run `npm test` inside `library-api/` to execute service and helper specs (including `fine-calculator.spec.ts`).
+* **End-to-End Tests:** Run `npm run test:e2e` inside `library-api/` to verify full HTTP request flows, authentication guards, and database operations.
