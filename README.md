@@ -96,3 +96,10 @@ library-management-system/
 ### Unit & End-to-End Suites
 * **Unit Tests:** Run `npm test` inside `library-api/` to execute service and helper specs (including `fine-calculator.spec.ts`).
 * **End-to-End Tests:** Run `npm run test:e2e` inside `library-api/` to verify full HTTP request flows, authentication guards, and database operations.
+
+* ## 📸 Application Screenshots
+
+### Core Views
+* **Library Catalog:**
+  ![Library Catalog Interface](docs/Catalogue_Screen.png)
+  
