@@ -1,54 +1,71 @@
-# Library Management System - Backend API
+# 📚 Library Management System
 
-A NestJS backend service for a library management system using **Prisma ORM** and **PostgreSQL**.
-
----
-
-## Features & Architecture
-
-* **Database & ORM**: PostgreSQL managed via Prisma ORM.
-* **Role-Based Users**: User entity supporting `PATRON` and `LIBRARIAN` roles via a Prisma enum.
-* **Catalog Management**: Normalized relational schema managing `Genre` and `Book` entities.
+A full-stack Library Management System built as a monorepo with a **NestJS + Prisma + PostgreSQL** backend (`library-api/`) and a **React + Vite** frontend (`client/`). The platform streamlines book discovery, persistent reading lists, borrow request tracking with automated late-fee calculation, study space reservations with conflict detection, and librarian administrative workflows.
 
 ---
 
-## Setup & Installation
+## 🌍 UN Sustainable Development Goal (SDG) Alignment
 
-### 1. Prerequisites
-* Node.js (v18+)
-* PostgreSQL instance (local or hosted via Neon/Supabase)
+* **SDG 4 — Quality Education:** Expands equitable access to educational and reference materials by digitizing catalog search, automating book circulation, and managing shared study spaces for students and community patrons.
 
-### 2. Environment Configuration
-Create a `.env` file in the project root:
+---
 
-```env
-DATABASE_URL="postgresql://neondb_owner:npg_8qJNm1XkWVFA@ep-super-pond-a8vj5t8e-pooler.eastus2.azure.neon.tech/neondb?sslmode=require"
+## ✨ Features
 
-### 3. Install Dependencies
-```bash
-npm install ts-node -D
-```
-## Database Operations
+### Patron Features
+* **Catalog Browsing & Live Search:** Responsive grid displaying books by genre, author, ISBN, and copy availability, paired with a debounced search bar (350ms), genre filtering, and A–Z sorting by title or author.
+* **Book Detail View:** Dedicated `/books/:id` view displaying full bibliographic metadata.
+* **Persistent Reading List:** Global state managed via React Context + `useReducer` and synced to `localStorage`, supporting add, remove, clear, and guest-to-account list merging upon login.
+* **Authentication & Protected Routes:** JWT-based registration and login (`/auth/register`, `/auth/login`) with `bcrypt` password hashing and route guards redirecting unauthenticated users.
+* **Borrow Request Submission:** Submit borrow requests directly from the reading list with default 14-day due dates.
+* **Study Space Booking:** Reserve quiet pods, group rooms, or research labs by date and time slot with server-side overlap validation (`409 Conflict` prevention).
 
-### 1. Run Migrations
-Apply Prisma migrations to update your PostgreSQL database schema:
+### Librarian (Admin) Features
+* **Role-Based Access Control (RBAC):** Custom `@Roles(Role.LIBRARIAN)` decorator and `RolesGuard` protecting catalog mutations and administrative routes.
+* **Catalog Management:** Create, update, and delete books and genres.
+* **Borrow Request & Fine Management:** Approve, reject, or mark borrow requests as returned—automatically calculating overdue fines via a typed `calculateFine()` utility.
+* **Space Bookings Overview:** View all patron study space reservations across the library.
 
-```bash
-npx prisma migrate dev --name init
-```
-### 2. Seed Database
-Populate the database with initial genres and books (inserts 4 genres and 16 books):
+---
 
-```bash
-npx prisma db seed
-```
+## 🛠️ Tech Stack
 
-## Schema Decisions
+* **Frontend (`client/`):** React, Vite, React Router (`react-router-dom`), Context API + `useReducer`, CSS3
+* **Backend (`library-api/`):** NestJS, TypeScript, Passport JWT (`@nestjs/passport`, `@nestjs/jwt`), `bcrypt`, `class-validator`
+* **Database & ORM:** PostgreSQL (hosted on Neon), Prisma ORM (`@prisma/client`)
+* **Testing:** Jest (Unit & E2E tests)
 
-### Why `Book` References `Genre` via Foreign Key (`genreId`)
+---
 
-In designing the database schema, **`Book` references `Genre` using a `genreId` foreign key rather than embedding genre details directly inside the book record.**
+## 📸 Application Screenshot
 
-* **Data Normalization & Integrity**: Normalizing `Genre` into its own table ensures a single source of truth for every category. Updating a genre name (e.g., changing "Sci-Fi" to "Science Fiction") requires updating only one row in the `Genre` table instead of performing cascading updates across thousands of `Book` records.
-* **Query & Index Performance**: Numeric foreign key lookups and relational joins in PostgreSQL are fast and indexed efficiently, maintaining consistent performance as the catalog scales.
-* **Aggregation & Filtering**: Having a dedicated `Genre` entity allows simple queries to count, list, or filter books by category without duplicate string parameters across the application.
+![Library Catalog Interface](docs/catalog-screenshot.png)
+
+*(Tip: Add additional screenshots of your Book Detail, Reading List, Space Booking, and Admin Dashboard pages inside `docs/` and link them here.)*
+
+---
+
+## 📁 Project Structure
+
+```text
+library-management-system/
+├── library-api/              # NestJS backend API
+│   ├── prisma/
+│   │   ├── schema.prisma     # PostgreSQL models & enums
+│   │   ├── migrations/       # Database migration history
+│   │   └── seed.ts           # Initial genres, books & spaces seed script
+│   ├── src/
+│   │   ├── auth/             # JWT strategy, guards, roles decorator & auth endpoints
+│   │   ├── books/            # Catalog CRUD, filtering, search & pagination
+│   │   ├── genres/           # Genre CRUD endpoints
+│   │   ├── borrow-requests/  # Borrow workflow, fine-calculator.ts & unit tests
+│   │   ├── bookings/         # Space reservations & conflict detection
+│   │   └── prisma/           # Global PrismaService & PrismaModule
+│   └── test/                 # End-to-end (e2e) test suite
+├── client/                   # React (Vite) frontend
+│   └── src/
+│       ├── components/       # Navbar, BookCard, BookGrid, SearchBar, ProtectedRoute
+│       ├── context/          # ReadingListContext (localStorage persistence)
+│       └── pages/            # HomePage, BookDetail, LoginPage, RegisterPage, SpaceBookingPage, ReadingListPage, AdminDashboardPage
+├── docs/                     # Screenshots & Postman collection
+└── README.md
