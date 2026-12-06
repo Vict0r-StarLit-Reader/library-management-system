@@ -101,5 +101,5 @@ library-management-system/
 
 ### Core Views
 * **Library Catalog:**
-  ![Library Catalog Interface](docs/Catalogue_Screen.png)
+  ![Library Catalog Interface](https://github.com/Vict0r-StarLit-Reader/library-management-system/blob/main/library-api/docs/Catalogue_Screen.png)
   
