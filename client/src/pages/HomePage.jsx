@@ -61,5 +61,4 @@ export default function HomePage() {
 
       <BookGrid genreId={selectedGenre} search={searchTerm} sortBy={sortBy} />
     </div>
-  );
-}
+  )};
