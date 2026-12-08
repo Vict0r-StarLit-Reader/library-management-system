@@ -102,4 +102,10 @@ library-management-system/
 ### Core Views
 * **Library Catalog:**
   ![Library Catalog Interface](https://github.com/Vict0r-StarLit-Reader/library-management-system/blob/main/library-api/docs/Catalogue_Screen.png)
-  
+
+  ## 🌐 Live Application & API
+
+### Deployment Links
+* **Frontend Application (Vercel):** [https://your-vercel-app.vercel.app](https://client-henna-eight-71.vercel.app/)
+* **Backend REST API (Render):** [https://your-library-api.onrender.com](https://library-management-system-api-wuuk.onrender.com
+) 
